@@ -7,7 +7,7 @@ A small Claude Code plugin for checking your work before you open a pull request
 | Component | Name | What it does |
 |---|---|---|
 | Command | `/smelly:summarize-changes` | Lists each file touched on the current branch with a one-line description of the change, short enough to paste into a PR description. |
-| Subagent | `smelly:code-reviewer` | Reviews recent changes for bugs, missing error handling and unclear names, and returns findings grouped by severity (high, medium, low). It's read-only: it can use Read, Grep and Glob, but it can't edit files. |
+| Subagent | `smelly:code-reviewer` | Reviews recent changes for bugs, missing error handling and unclear names, and returns findings grouped by severity (high, medium, low). It finds the changes itself with read-only git commands (`status`, `diff`, `log`, `show`). It isn't allowed to commit, push or run other shell commands. |
 
 ## Install for local testing
 
